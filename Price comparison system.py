@@ -1,6 +1,6 @@
 import json
 
-file_path = "products_2.json"
+file_path ="products.json"
 
 while True:
     print("\n" + "#" * 55)
