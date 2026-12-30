@@ -16,7 +16,7 @@ while True:
 
     main_choice = input("Choose an option (1-6): ").strip()
 
-    # Load latest data from JSON at the start of each action
+   
     try:
         with open(file_path, "r", encoding="utf-8") as f:
             data = json.load(f)
@@ -25,7 +25,7 @@ while True:
     except (FileNotFoundError, json.JSONDecodeError):
         data = []
 
-    # 1. Store / Register Products
+   
     if main_choice == "1":
         print("\n" + "#" * 55)
         print("          >>> PRODUCT REGISTRATION <<<")
@@ -91,7 +91,7 @@ while True:
                 print("Store name cannot be empty")
                 store_name = input("Enter store name again: ").strip()
 
-            # Prevent duplicate (code + store) in current session or existing JSON
+           
             duplicate = False
             for i in range(len(product_codes)):
                 if product_codes[i].lower() == item_code.lower() and product_stores[i].lower() == store_name.lower():
@@ -206,7 +206,7 @@ while True:
             )
         print("~" * 45)
 
-    # 2. Compare Prices
+  
     elif main_choice == "2":
         print("\n" + "=" * 45)
         print("          >>> COMPARE PRICES <<<")
@@ -245,7 +245,6 @@ while True:
             print(f"Price Gap: {diff:.2f}")
         print("~" * 45)
 
-    # 3. Search Products
     elif main_choice == "3":
         print("\n" + "=" * 45)
         print("          >>> SEARCH PRODUCTS <<<")
@@ -279,7 +278,7 @@ while True:
                 )
         print("~" * 45)
 
-    # 4. View All Products
+   
     elif main_choice == "4":
         print("\n" + "*" * 45)
         print("          ALL SAVED PRODUCTS")
@@ -295,7 +294,7 @@ while True:
                 )
         print("~" * 45)
 
-    # 5. Update / Delete Product
+   
     elif main_choice == "5":
         print("\n" + "=" * 45)
         print("        >>> UPDATE / DELETE PRODUCT <<<")
@@ -348,7 +347,7 @@ while True:
                 print("Invalid action.")
         print("~" * 45)
 
-    # 6. Exit
+  
     elif main_choice == "6":
         print("Exiting... Goodbye!")
         break
